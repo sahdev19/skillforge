@@ -1,0 +1,47 @@
+{
+  "name": "skillforge-backend",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js",
+    "seed": "node sampleData.js",
+    "build": "echo 'No build step required for Node.js'"
+  },
+  "keywords": [
+    "nodejs",
+    "express",
+    "mongodb",
+    "e-learning",
+    "api"
+  ],
+  "author": "Sahdev Kale",
+  "license": "ISC",
+  "type": "commonjs",
+  "engines": {
+    "node": "20.17.0",
+    "npm": ">=8.0.0"
+  },
+  "dependencies": {
+    "@google/genai": "^1.22.0",
+    "@google/generative-ai": "^0.24.1",
+    "bcrypt": "^5.1.1",
+    "cloudinary": "^2.6.0",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "crypto-random-string": "^5.0.0",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-fileupload": "^1.5.2",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.19.1",
+    "node-fetch": "^3.3.2",
+    "node-schedule": "^2.1.1",
+    "nodemailer": "^6.10.0",
+    "nodemon": "^3.1.9",
+    "openai": "^6.1.0",
+    "otp-generator": "^4.0.1",
+    "razorpay": "^2.9.6"
+  },
+  "description": "Backend API for SkillForge - An AI-powered e-learning platform"
+}
