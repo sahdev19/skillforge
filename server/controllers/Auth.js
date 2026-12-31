@@ -226,7 +226,7 @@ exports.sendOTP = async (req, res) => {
     console.log("otp generated: ", otp);
 
     //check unique otp or not
-    const result = await OTP.findOne({ otp: otp });
+    let result = await OTP.findOne({ otp: otp });
     console.log("Result", result);
 
     while (result) {
@@ -235,8 +235,7 @@ exports.sendOTP = async (req, res) => {
         lowerCaseAlphabets: false,
         specialChars: false,
       });
-
-      
+      result = await OTP.findOne({ otp: otp });
     }
 
     const otpPayload = {
@@ -244,19 +243,17 @@ exports.sendOTP = async (req, res) => {
       otp,
     };
 
-    //create an entry for otp in the database
+    // Create OTP entry in database (pre-save hook sends the OTP email once)
     const otpBody = await OTP.create(otpPayload);
     console.log("otpBody: ", otpBody);
 
-    //send otp to the user
-    res.status(200).json({
+    return res.status(200).json({
       success: true,
       message: "OTP sent successfully",
-      otp: otp,
     });
   } catch (error) {
     console.log(error);
-    res.status(500).json({
+    return res.status(500).json({
       success: false,
       message: error.message,
     });
@@ -341,4 +338,3 @@ exports.changePassword = async (req, res) => {
 		});
 	}
 };
-
